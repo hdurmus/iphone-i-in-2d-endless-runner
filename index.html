@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Neon Kosu</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Neon Kosu 2D endless runner">
+      <canvas id="game" aria-label="Oyun alanı"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div>
+          <span class="label">Skor</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="label">Rekor</span>
+          <strong id="best">0</strong>
+        </div>
+        <button id="pauseButton" type="button" aria-label="Duraklat">
+          <span id="pauseIcon">II</span>
+        </button>
+      </section>
+
+      <section id="overlay" class="overlay">
+        <div class="title-block">
+          <p>NEON KOSU</p>
+          <h1>iPhone Endless Runner</h1>
+        </div>
+        <button id="startButton" type="button">Başla</button>
+      </section>
+
+      <div class="touch-controls" aria-hidden="true">
+        <button id="slideButton" type="button">Kay</button>
+        <button id="jumpButton" type="button">Zıpla</button>
+      </div>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
