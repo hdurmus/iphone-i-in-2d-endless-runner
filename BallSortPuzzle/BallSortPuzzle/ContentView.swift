@@ -156,16 +156,7 @@ struct ContentView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [
-                    Color(red: 0.05, green: 0.09, blue: 0.18),
-                    Color(red: 0.08, green: 0.15, blue: 0.28),
-                    Color(red: 0.03, green: 0.07, blue: 0.13)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            PremiumBackground()
 
             VStack(spacing: 18) {
                 header
@@ -182,8 +173,9 @@ struct ContentView: View {
         VStack(spacing: 12) {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Ball Sort")
-                        .font(.system(size: 34, weight: .black, design: .rounded))
+                    Text("Sort Studio")
+                        .font(.system(size: 36, weight: .black, design: .rounded))
+                        .shadow(color: .cyan.opacity(0.32), radius: 14, y: 6)
                     Text(game.message)
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white.opacity(0.72))
@@ -197,11 +189,19 @@ struct ContentView: View {
                         .font(.system(size: 26, weight: .black, design: .rounded))
                 }
                 .frame(width: 78, height: 68)
-                .background(.white.opacity(0.10), in: RoundedRectangle(cornerRadius: 8))
+                .background(
+                    LinearGradient(
+                        colors: [.white.opacity(0.22), .white.opacity(0.06)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    in: RoundedRectangle(cornerRadius: 8)
+                )
                 .overlay(
                     RoundedRectangle(cornerRadius: 8)
-                        .stroke(.white.opacity(0.14), lineWidth: 1)
+                        .stroke(.white.opacity(0.20), lineWidth: 1)
                 )
+                .shadow(color: .black.opacity(0.28), radius: 16, y: 10)
             }
 
             HStack(spacing: 10) {
@@ -214,24 +214,32 @@ struct ContentView: View {
 
     private var gameBoard: some View {
         GeometryReader { proxy in
-            let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: proxy.size.width > 390 ? 4 : 3)
+            let columns = Array(repeating: GridItem(.flexible(), spacing: 14), count: proxy.size.width > 390 ? 4 : 3)
 
-            ScrollView(.vertical, showsIndicators: false) {
-                LazyVGrid(columns: columns, spacing: 18) {
-                    ForEach(game.tubes) { tube in
-                        TubeView(
-                            tube: tube,
-                            isSelected: game.selectedTubeID == tube.id,
-                            capacity: GameConstants.tubeCapacity
-                        )
-                        .onTapGesture {
-                            withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
-                                game.select(tube)
+            ZStack(alignment: .bottom) {
+                BoardSurface()
+                    .padding(.horizontal, 4)
+                    .padding(.bottom, 10)
+
+                ScrollView(.vertical, showsIndicators: false) {
+                    LazyVGrid(columns: columns, spacing: 22) {
+                        ForEach(game.tubes) { tube in
+                            TubeView(
+                                tube: tube,
+                                isSelected: game.selectedTubeID == tube.id,
+                                capacity: GameConstants.tubeCapacity
+                            )
+                            .onTapGesture {
+                                withAnimation(.spring(response: 0.30, dampingFraction: 0.76)) {
+                                    game.select(tube)
+                                }
                             }
                         }
                     }
+                    .padding(.horizontal, 6)
+                    .padding(.top, 18)
+                    .padding(.bottom, 28)
                 }
-                .padding(.vertical, 12)
             }
         }
     }
@@ -252,6 +260,73 @@ struct ContentView: View {
     }
 }
 
+struct PremiumBackground: View {
+    var body: some View {
+        ZStack {
+            LinearGradient(
+                colors: [
+                    Color(red: 0.02, green: 0.04, blue: 0.10),
+                    Color(red: 0.05, green: 0.11, blue: 0.22),
+                    Color(red: 0.01, green: 0.03, blue: 0.07)
+                ],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+
+            RadialGradient(
+                colors: [.cyan.opacity(0.34), .clear],
+                center: .topTrailing,
+                startRadius: 20,
+                endRadius: 330
+            )
+
+            RadialGradient(
+                colors: [.purple.opacity(0.24), .clear],
+                center: .bottomLeading,
+                startRadius: 30,
+                endRadius: 360
+            )
+
+            VStack {
+                Spacer()
+                Rectangle()
+                    .fill(
+                        LinearGradient(
+                            colors: [.white.opacity(0.10), .clear],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(height: 260)
+                    .rotation3DEffect(.degrees(62), axis: (x: 1, y: 0, z: 0), perspective: 0.65)
+                    .blur(radius: 1)
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+struct BoardSurface: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 22)
+            .fill(
+                LinearGradient(
+                    colors: [.white.opacity(0.14), .white.opacity(0.035)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 22)
+                    .stroke(.white.opacity(0.16), lineWidth: 1)
+            )
+            .frame(height: 92)
+            .shadow(color: .cyan.opacity(0.18), radius: 30, y: 6)
+            .shadow(color: .black.opacity(0.45), radius: 26, y: 18)
+            .rotation3DEffect(.degrees(58), axis: (x: 1, y: 0, z: 0), perspective: 0.72)
+    }
+}
+
 struct TubeView: View {
     let tube: Tube
     let isSelected: Bool
@@ -260,6 +335,7 @@ struct TubeView: View {
     var body: some View {
         VStack(spacing: 8) {
             ZStack(alignment: .bottom) {
+                tubeBackGlow
                 tubeShape
                 VStack(spacing: 7) {
                     ForEach(Array(tube.balls.enumerated()), id: \.offset) { _, ball in
@@ -271,31 +347,76 @@ struct TubeView: View {
             }
             .frame(width: 74, height: 204)
             .offset(y: isSelected ? -12 : 0)
-            .shadow(color: isSelected ? .cyan.opacity(0.4) : .black.opacity(0.26), radius: isSelected ? 18 : 8, y: 8)
+            .rotation3DEffect(.degrees(isSelected ? -10 : -6), axis: (x: 1, y: 0, z: 0), perspective: 0.62)
+            .rotation3DEffect(.degrees(isSelected ? 4 : 0), axis: (x: 0, y: 1, z: 0), perspective: 0.62)
+            .shadow(color: isSelected ? .cyan.opacity(0.48) : .black.opacity(0.34), radius: isSelected ? 22 : 12, y: 12)
         }
         .frame(maxWidth: .infinity)
         .accessibilityLabel("Tüp, \(tube.balls.count) top")
     }
 
+    private var tubeBackGlow: some View {
+        Capsule()
+            .fill(isSelected ? Color.cyan.opacity(0.22) : Color.white.opacity(0.05))
+            .frame(width: 84, height: 182)
+            .blur(radius: isSelected ? 14 : 9)
+            .offset(y: 8)
+    }
+
     private var tubeShape: some View {
         RoundedRectangle(cornerRadius: 24)
-            .fill(.white.opacity(0.08))
+            .fill(
+                LinearGradient(
+                    colors: [
+                        .white.opacity(0.24),
+                        .white.opacity(0.07),
+                        .white.opacity(0.03)
+                    ],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
             .overlay(alignment: .top) {
                 Capsule()
-                    .fill(.white.opacity(0.18))
-                    .frame(width: 68, height: 14)
+                    .fill(
+                        LinearGradient(
+                            colors: [.white.opacity(0.68), .white.opacity(0.16)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+                    .frame(width: 72, height: 16)
                     .offset(y: -5)
+                    .shadow(color: .white.opacity(0.18), radius: 7, y: 2)
             }
             .overlay {
                 RoundedRectangle(cornerRadius: 24)
-                    .stroke(isSelected ? Color.cyan : .white.opacity(0.26), lineWidth: isSelected ? 3 : 2)
+                    .stroke(
+                        LinearGradient(
+                            colors: [
+                                isSelected ? .cyan.opacity(0.95) : .white.opacity(0.58),
+                                .white.opacity(0.12)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: isSelected ? 3 : 1.5
+                    )
+            }
+            .overlay(alignment: .leading) {
+                Capsule()
+                    .fill(.white.opacity(0.30))
+                    .frame(width: 8)
+                    .padding(.vertical, 24)
+                    .padding(.leading, 12)
+                    .blur(radius: 0.5)
             }
             .overlay(alignment: .bottom) {
-                RoundedRectangle(cornerRadius: 18)
-                    .fill(.white.opacity(0.08))
+                Capsule()
+                    .fill(.black.opacity(0.22))
                     .frame(height: 22)
-                    .padding(.horizontal, 8)
-                    .padding(.bottom, 8)
+                    .padding(.horizontal, 10)
+                    .padding(.bottom, 10)
             }
     }
 }
@@ -304,21 +425,35 @@ struct BallView: View {
     let ball: BallColor
 
     var body: some View {
-        Circle()
-            .fill(
-                RadialGradient(
-                    colors: [.white.opacity(0.85), ball.color, ball.color.opacity(0.72)],
-                    center: .topLeading,
-                    startRadius: 3,
-                    endRadius: 32
+        ZStack(alignment: .topLeading) {
+            Circle()
+                .fill(
+                    RadialGradient(
+                        colors: [
+                            .white.opacity(0.98),
+                            ball.color.opacity(0.96),
+                            ball.color.opacity(0.70),
+                            .black.opacity(0.28)
+                        ],
+                        center: UnitPoint(x: 0.28, y: 0.22),
+                        startRadius: 2,
+                        endRadius: 34
+                    )
                 )
-            )
-            .frame(width: 50, height: 50)
-            .overlay(
-                Circle()
-                    .stroke(.white.opacity(0.38), lineWidth: 2)
-            )
-            .shadow(color: ball.color.opacity(0.35), radius: 10, y: 5)
+
+            Circle()
+                .fill(.white.opacity(0.78))
+                .frame(width: 14, height: 14)
+                .offset(x: 12, y: 10)
+                .blur(radius: 1)
+
+            Circle()
+                .stroke(.white.opacity(0.42), lineWidth: 1.5)
+        }
+        .frame(width: 52, height: 52)
+        .shadow(color: ball.color.opacity(0.45), radius: 12, y: 5)
+        .shadow(color: .black.opacity(0.22), radius: 5, y: 4)
+        .rotation3DEffect(.degrees(10), axis: (x: 1, y: -0.3, z: 0), perspective: 0.6)
     }
 }
 
@@ -337,11 +472,19 @@ struct StatPill: View {
         }
         .padding(.horizontal, 14)
         .frame(height: 44)
-        .background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 8))
+        .background(
+            LinearGradient(
+                colors: [.white.opacity(0.18), .white.opacity(0.06)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            ),
+            in: RoundedRectangle(cornerRadius: 8)
+        )
         .overlay(
             RoundedRectangle(cornerRadius: 8)
-                .stroke(.white.opacity(0.12), lineWidth: 1)
+                .stroke(.white.opacity(0.16), lineWidth: 1)
         )
+        .shadow(color: .black.opacity(0.20), radius: 12, y: 8)
     }
 }
 
@@ -354,11 +497,21 @@ struct ControlButtonStyle: ButtonStyle {
             .minimumScaleFactor(0.78)
             .frame(maxWidth: .infinity)
             .frame(height: 52)
-            .background(configuration.isPressed ? Color.cyan.opacity(0.22) : Color.white.opacity(0.11), in: RoundedRectangle(cornerRadius: 8))
+            .background(
+                LinearGradient(
+                    colors: configuration.isPressed
+                        ? [.cyan.opacity(0.32), .white.opacity(0.10)]
+                        : [.white.opacity(0.17), .white.opacity(0.07)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ),
+                in: RoundedRectangle(cornerRadius: 8)
+            )
             .overlay(
                 RoundedRectangle(cornerRadius: 8)
-                    .stroke(.white.opacity(0.14), lineWidth: 1)
+                    .stroke(.white.opacity(0.18), lineWidth: 1)
             )
+            .shadow(color: .black.opacity(configuration.isPressed ? 0.14 : 0.28), radius: 14, y: configuration.isPressed ? 4 : 9)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
     }
 }
