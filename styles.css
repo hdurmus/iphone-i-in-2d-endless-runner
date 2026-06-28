@@ -1,0 +1,197 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --panel: rgba(8, 13, 28, 0.58);
+  --line: rgba(255, 255, 255, 0.18);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --cyan: #22d3ee;
+  --lime: #bef264;
+  --rose: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-rounded, "SF Pro Rounded", "SF Pro Display", system-ui, sans-serif;
+  letter-spacing: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.game-shell {
+  position: fixed;
+  inset: 0;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(34, 211, 238, 0.2), transparent 28%),
+    linear-gradient(180deg, #12223f 0%, #111827 48%, #07111f 100%);
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100svh;
+}
+
+.hud {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr 48px;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hud > div,
+.hud button {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+}
+
+.hud > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 12px;
+}
+
+.hud button {
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  font-weight: 900;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.hud strong {
+  font-size: clamp(1rem, 5vw, 1.35rem);
+  line-height: 1;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  gap: 22px;
+  align-content: center;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(7, 17, 31, 0.1), rgba(7, 17, 31, 0.78));
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.title-block p {
+  margin: 0 0 8px;
+  color: var(--cyan);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.title-block h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.9rem, 15vw, 5.7rem);
+  line-height: 0.9;
+}
+
+#startButton {
+  min-width: min(260px, 78vw);
+  min-height: 54px;
+  border-radius: 8px;
+  background: var(--lime);
+  color: #102014;
+  font-size: 1.06rem;
+  font-weight: 950;
+  box-shadow: 0 18px 40px rgba(190, 242, 100, 0.25);
+}
+
+.touch-controls {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.touch-controls button {
+  height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.42);
+  color: rgba(248, 250, 252, 0.78);
+  font-weight: 900;
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.touch-controls button:active,
+#startButton:active,
+.hud button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+@media (min-width: 720px) {
+  .game-shell {
+    max-width: 430px;
+    max-height: 932px;
+    inset: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+  }
+
+  #game {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hud,
+  .overlay,
+  .touch-controls {
+    position: absolute;
+  }
+}
