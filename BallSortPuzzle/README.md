@@ -1,6 +1,6 @@
 # Ball Sort Puzzle
 
-SwiftUI ile yazılmış iOS renkli top sıralama oyunu.
+SwiftUI ile yazılmış iOS renkli top sıralama oyunu. Arayüz cam tüpler, ışıklı küreler, perspektifli sahne zemini ve premium mobil puzzle hissi veren 3D efektlerle tasarlandı.
 
 ## Oynanış
 
